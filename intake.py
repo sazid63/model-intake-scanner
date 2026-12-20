@@ -177,11 +177,124 @@ def scan_live(model, revision):
     output["observed_at_utc"] = dt.datetime.now(dt.timezone.utc).isoformat()
     return output
 
+
+REVIEW_GUIDANCE = {
+    "possible_pickle_or_unsafe_loader_format": (
+        "Possible unsafe-loader format",
+        "Keep these files out of the intake. Ask for a pinned release that does not require a legacy loader.",
+    ),
+    "code_or_executable_name": (
+        "Code or executable filename",
+        "Keep repository code untrusted. Route the file list to the owner of the code-review process.",
+    ),
+    "archive_not_inspected": (
+        "Archive contents unknown",
+        "Leave archives unopened and ask for a file-level manifest from the publisher.",
+    ),
+    "other_model_format_not_inspected": (
+        "Uninspected model format",
+        "Confirm which formats your intake policy allows. Treat unsupported formats as out of scope.",
+    ),
+    "unclassified_file": (
+        "Unclassified filename",
+        "Ask the publisher to identify the file and explain whether it is needed.",
+    ),
+}
+
+MD_VALUE_CHAR = re.compile(r"[A-Za-z0-9 ./_-]")
+MD_VALUE_LIMIT = 160
+MD_LIST_LIMIT = 30
+
+def md_value(value):
+    """Render data in a code span, with delimiter/control/Unicode characters visible."""
+    raw = str(value)
+    escaped = "".join(c if MD_VALUE_CHAR.fullmatch(c) else "\\u{" + f"{ord(c):04x}" + "}"
+                      for c in raw[:MD_VALUE_LIMIT])
+    if len(raw) > MD_VALUE_LIMIT:
+        escaped += " ... [truncated]"
+    # Code spans disable Markdown formatting and GFM auto-links. Input cannot
+    # contribute a backtick, HTML tag, line break, or control character.
+    return chr(96) + (escaped if escaped.strip() else "(empty)") + chr(96)
+
+def render_markdown(result):
+    """Render a stable human summary; the default JSON remains the complete record."""
+    disposition = result["disposition"]
+    lines = [
+        "# Model intake review", "",
+        "- Model: " + md_value(result["model"]),
+        "- Revision: " + md_value(result["revision"]),
+        "- Disposition: **" + {
+            "REVIEW_REQUIRED": "REVIEW_REQUIRED",
+            "INCOMPLETE": "INCOMPLETE",
+            "NO_LISTED_FLAGS_MANUAL_REVIEW": "NO_LISTED_FLAGS_MANUAL_REVIEW",
+        }[disposition] + "**",
+        "- Automatic approval: **No**",
+    ]
+    if result.get("source") == "local_fixture_unverified":
+        lines.append("- Evidence: Local offline fixture (unverified; not a public observation).")
+    elif result.get("source") == "hugging_face_public_api":
+        lines.append("- Evidence: Public Hugging Face API metadata at the pinned revision.")
+    if "file_count" in result:
+        lines.append(f"- Inventory: {result['file_count']} files; pinned tree and sibling list agree.")
+
+    lines += ["", "## Why this disposition", ""]
+    if "error" in result:
+        lines.append("The scanner could not verify the intake: " + md_value(result["error"]) + ".")
+    elif disposition == "REVIEW_REQUIRED":
+        lines.append("The inventory or exposed metadata contains signals that require review.")
+    elif disposition == "INCOMPLETE":
+        lines.append("The Hub config summary is missing or empty; metadata coverage is insufficient.")
+    else:
+        lines.append("No listed signals were found. Name-based checks and a partial metadata summary do not establish safety.")
+
+    flags = result.get("flagged_paths", [])
+    markers = result.get("custom_code_metadata_markers", [])
+    counts = result.get("class_counts", {})
+    if flags:
+        lines += ["", "### Flagged paths", ""]
+        for row in flags[:MD_LIST_LIMIT]:
+            category = REVIEW_GUIDANCE.get(row["classification"], ("Unclassified finding", ""))[0]
+            lines.append(f"- {md_value(row['path'])}: {category}.")
+        if len(flags) > MD_LIST_LIMIT:
+            lines.append(f"- {len(flags) - MD_LIST_LIMIT} more flagged paths; see JSON.")
+    if markers:
+        lines += ["", "### Custom-code metadata hints", ""]
+        for marker in markers[:MD_LIST_LIMIT]:
+            lines.append("- " + md_value(marker))
+        if len(markers) > MD_LIST_LIMIT:
+            lines.append(f"- {len(markers) - MD_LIST_LIMIT} more metadata hints; see JSON.")
+    if counts.get("safetensors_extension_only", 0):
+        lines += ["", "A safetensors filename does not validate the file or clear other findings."]
+
+    lines += ["", "## Next steps", ""]
+    if disposition == "INCOMPLETE":
+        lines.append("- Keep intake on hold. Confirm the canonical public model ID and exact revision; if evidence is still incomplete, ask for a complete pinned manifest.")
+    if result.get("config_visibility") == "missing_or_empty_hub_summary" and disposition != "INCOMPLETE":
+        lines.append("- Ask for metadata that explains whether the pinned revision needs custom model code.")
+    for code, (_, step) in REVIEW_GUIDANCE.items():
+        if counts.get(code):
+            lines.append("- " + step)
+    if markers:
+        lines.append("- Ask for a standard model or an explanation of its custom-code dependency. Do not enable remote code.")
+    if disposition == "NO_LISTED_FLAGS_MANUAL_REVIEW":
+        lines.append("- Ask a reviewer to confirm publisher provenance, allowed formats, and loader requirements for this exact revision.")
+    lines += [
+        "- Record the reviewer decision against this exact revision. Do not treat this report as approval.",
+        "",
+        "## Limits", "",
+        "- This scanner does not fetch model artifacts, inspect bytes, verify signatures, deserialize files, or execute repository code.",
+        "- The Hub summary can omit custom-code metadata. JSON retains the full inventory and machine-readable disposition.",
+    ]
+    return "\n".join(lines)
+
+
 def cli(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("model", help="Canonical namespace/name")
     parser.add_argument("revision", help="Exact lowercase 40-character commit SHA")
     parser.add_argument("--fixture", type=Path, help="Offline JSON envelope containing info and tree")
+    parser.add_argument("--format", choices=("json", "markdown"), default="json",
+                        help="Output format (default: JSON)")
     args = parser.parse_args(argv)
     try:
         model_urls(args.model, args.revision)
@@ -199,7 +312,7 @@ def cli(argv=None):
             "schema_version": 1, "model": args.model, "revision": args.revision,
             "disposition": "INCOMPLETE", "automatic_approval": False, "error": str(exc)
         }
-    print(json.dumps(result, indent=2, sort_keys=True))
+    print(render_markdown(result) if args.format == "markdown" else json.dumps(result, indent=2, sort_keys=True))
     return {"INCOMPLETE": 2, "REVIEW_REQUIRED": 1, "NO_LISTED_FLAGS_MANUAL_REVIEW": 0}[result["disposition"]]
 
 if __name__ == "__main__":

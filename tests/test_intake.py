@@ -135,5 +135,60 @@ class IntakeTests(unittest.TestCase):
         fetch.assert_not_called()
         self.assertEqual(json.loads(output.getvalue())["disposition"], "INCOMPLETE")
 
+
+    def test_cli_default_matches_explicit_json_and_original_contract(self):
+        args = [sys.executable, str(ROOT / "intake.py"), MODEL, REV, "--fixture", str(FIXTURE)]
+        default = subprocess.run(args, capture_output=True, text=True)
+        explicit = subprocess.run(args + ["--format", "json"], capture_output=True, text=True)
+        self.assertEqual((default.returncode, default.stdout), (explicit.returncode, explicit.stdout))
+        expected = self.inspect()
+        expected["source"] = "local_fixture_unverified"
+        self.assertEqual(default.stdout, json.dumps(expected, indent=2, sort_keys=True) + "\n")
+
+    def test_markdown_cli_matches_generated_fixture_example(self):
+        args = [sys.executable, str(ROOT / "intake.py"), MODEL, REV, "--fixture", str(FIXTURE),
+                "--format", "markdown"]
+        result = subprocess.run(args, capture_output=True, text=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertEqual(result.stdout, (ROOT / "results" / "offline-example.md").read_text(encoding="utf-8"))
+        self.assertIn("Automatic approval: **No**", result.stdout)
+        self.assertIn("Do not enable remote code.", result.stdout)
+        self.assertIn("Local offline fixture", result.stdout)
+
+    def test_markdown_untrusted_values_stay_in_single_code_span(self):
+        punct = "<sample> [label](https://example.invalid)\n" + chr(96) + "\u202e\u001b"
+        span = intake.md_value(punct)
+        self.assertEqual(span.count(chr(96)), 2)
+        self.assertTrue(span.isascii())
+        self.assertFalse(any(c in span for c in "<>[]():\n\x1b"))
+        self.assertIn(r"\u{003c}sample\u{003e}", span)
+        self.assertIn(r"\u{0060}\u{202e}\u{001b}", span)
+        self.assertIn(r"https\u{003a}//example.invalid", span)
+        escaped = intake.render_markdown({
+            "model": punct, "revision": punct, "disposition": "INCOMPLETE", "error": punct
+        })
+        self.assertNotIn("https://", escaped)
+        self.assertNotIn("<sample>", escaped)
+        self.assertIn("Keep intake on hold.", escaped)
+
+    def test_markdown_bounds_lists_and_fields(self):
+        r = self.inspect()
+        r["flagged_paths"] = [{"path": "x" * 200 + "UNSHOWN", "classification": "unclassified_file"}] * 35
+        r["custom_code_metadata_markers"] = ["marker"] * 33
+        rendered = intake.render_markdown(r)
+        self.assertNotIn("UNSHOWN", rendered)
+        self.assertIn("5 more flagged paths; see JSON.", rendered)
+        self.assertIn("3 more metadata hints; see JSON.", rendered)
+
+    def test_markdown_no_listed_flags_requires_manual_review(self):
+        self.tree = self.tree[:3]
+        self.info["siblings"] = self.info["siblings"][:3]
+        self.info["config"] = {"model_type": "inert"}
+        rendered = intake.render_markdown(self.inspect())
+        self.assertIn("NO_LISTED_FLAGS_MANUAL_REVIEW", rendered)
+        self.assertIn("confirm publisher provenance", rendered)
+        self.assertIn("Automatic approval: **No**", rendered)
+
+
 if __name__ == "__main__":
     unittest.main()

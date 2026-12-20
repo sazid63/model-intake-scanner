@@ -32,6 +32,16 @@ python -m unittest discover -s tests -v
 
 CLI JSON goes to stdout. Exit 1 means `REVIEW_REQUIRED`; exit 2 means `INCOMPLETE`. Exit 0 means only `NO_LISTED_FLAGS_MANUAL_REVIEW`, **not** pass/approved/trusted. All reports set `automatic_approval` to false. Local fixture provenance is explicitly unverified.
 
+
+### Shareable Markdown review
+
+```powershell
+python intake.py example/inert-model 1234567890abcdef1234567890abcdef12345678 --fixture fixtures/mixed.json --format markdown
+```
+
+See the [generated offline example](results/offline-example.md). Markdown shows the disposition, key reasons, and concrete review steps; it keeps the same exit codes. External fields render as plain code spans with punctuation and control characters visibly escaped where needed. The report omits live timestamps and source URLs, and caps long fields and lists; the default JSON remains unchanged and retains the full evidence. Review real reports before sharing, especially filenames and local error details. The Markdown example is generated from an inert fixture, not the live benchmark.
+
+
 ## What the gate does
 
 - Accepts a canonical `namespace/name` and a full lowercase 40-character commit SHA, not a branch, tag, alias, or arbitrary URL. Uses two HTTPS JSON endpoints on `huggingface.co`, never redirects, and does not consult ambient proxy settings or credentials.
