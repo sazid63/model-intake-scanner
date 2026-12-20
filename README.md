@@ -7,12 +7,12 @@
 **Triage model artifacts without running their code.** Compare the pinned model directory with the provider’s inventory, identify risky or unknown artifact types, and send the decision to manual review.
 
 - **Evidence:** 13 automated tests and three live Hugging Face revision inventories, covering 56 listed files. [Open the recorded results](results/public-hf-benchmark.json).
-- **Reproduce:** \`python benchmark.py --output results/local-retest.json\`
+- **Reproduce:** `python benchmark.py --output results/local-retest.json`
 - **Control tested:** A file extension or inventory is not a content-safety verdict. No model bytes, source files, or weights were downloaded.
 
-\`\`\`text
+```text
 Pinned repository + revision → two metadata sources → inventory agreement → report and disposition
-\`\`\`
+```
 
 [View the cross-project proof matrix and run evidence](https://github.com/sazid63/chatbot-policy-lab/blob/main/PORTFOLIO.md).
 
