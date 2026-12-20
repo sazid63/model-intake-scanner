@@ -1,0 +1,484 @@
+{
+  "runs": [
+    {
+      "automatic_approval": false,
+      "class_counts": {
+        "other_model_format_not_inspected": 9,
+        "possible_pickle_or_unsafe_loader_format": 1,
+        "safetensors_extension_only": 1,
+        "text_like_name_only": 15
+      },
+      "cli_exit_code": 1,
+      "cli_wall_seconds": 1.02,
+      "config_visibility": "hub_summary_only",
+      "custom_code_metadata_markers": [],
+      "disposition": "REVIEW_REQUIRED",
+      "file_count": 26,
+      "flagged_paths": [
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "64-8bits.tflite",
+          "size_bytes": 125162496
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "64-fp16.tflite",
+          "size_bytes": 248269688
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "64.tflite",
+          "size_bytes": 495791932
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "flax_model.msgpack",
+          "size_bytes": 497764120
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "onnx/decoder_model.onnx",
+          "size_bytes": 653665842
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "onnx/decoder_model_merged.onnx",
+          "size_bytes": 655189339
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "onnx/decoder_with_past_model.onnx",
+          "size_bytes": 653672649
+        },
+        {
+          "classification": "possible_pickle_or_unsafe_loader_format",
+          "path": "pytorch_model.bin",
+          "size_bytes": 548118077
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "rust_model.ot",
+          "size_bytes": 702517648
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "tf_model.h5",
+          "size_bytes": 497933648
+        }
+      ],
+      "inventory": [
+        {
+          "classification": "text_like_name_only",
+          "path": ".gitattributes",
+          "size_bytes": 445
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "64-8bits.tflite",
+          "size_bytes": 125162496
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "64-fp16.tflite",
+          "size_bytes": 248269688
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "64.tflite",
+          "size_bytes": 495791932
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "README.md",
+          "size_bytes": 8092
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "config.json",
+          "size_bytes": 665
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "flax_model.msgpack",
+          "size_bytes": 497764120
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "generation_config.json",
+          "size_bytes": 124
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "merges.txt",
+          "size_bytes": 456318
+        },
+        {
+          "classification": "safetensors_extension_only",
+          "path": "model.safetensors",
+          "size_bytes": 548105171
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "onnx/config.json",
+          "size_bytes": 879
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "onnx/decoder_model.onnx",
+          "size_bytes": 653665842
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "onnx/decoder_model_merged.onnx",
+          "size_bytes": 655189339
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "onnx/decoder_with_past_model.onnx",
+          "size_bytes": 653672649
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "onnx/generation_config.json",
+          "size_bytes": 119
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "onnx/merges.txt",
+          "size_bytes": 456318
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "onnx/special_tokens_map.json",
+          "size_bytes": 99
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "onnx/tokenizer.json",
+          "size_bytes": 2107653
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "onnx/tokenizer_config.json",
+          "size_bytes": 234
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "onnx/vocab.json",
+          "size_bytes": 798156
+        },
+        {
+          "classification": "possible_pickle_or_unsafe_loader_format",
+          "path": "pytorch_model.bin",
+          "size_bytes": 548118077
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "rust_model.ot",
+          "size_bytes": 702517648
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "tf_model.h5",
+          "size_bytes": 497933648
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "tokenizer.json",
+          "size_bytes": 1355256
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "tokenizer_config.json",
+          "size_bytes": 26
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "vocab.json",
+          "size_bytes": 1042301
+        }
+      ],
+      "inventory_check": "tree_and_siblings_agree",
+      "model": "openai-community/gpt2",
+      "observed_at_utc": "2026-12-20T02:46:29.299096+00:00",
+      "revision": "607a30d783dfa663caf39e06633721c8d4cfcd7e",
+      "schema_version": 1,
+      "source": "hugging_face_public_api",
+      "source_urls": [
+        "https://huggingface.co/api/models/openai-community/gpt2/revision/607a30d783dfa663caf39e06633721c8d4cfcd7e",
+        "https://huggingface.co/api/models/openai-community/gpt2/tree/607a30d783dfa663caf39e06633721c8d4cfcd7e?recursive=true&expand=false"
+      ],
+      "unknowns": [
+        "Artifact bytes, file magic, signatures, and behavior not verified.",
+        "Hub summary may omit custom-code metadata; raw model files not read.",
+        "Filename classification is not a safety verdict; manual review is mandatory."
+      ]
+    },
+    {
+      "automatic_approval": false,
+      "class_counts": {
+        "other_model_format_not_inspected": 5,
+        "possible_pickle_or_unsafe_loader_format": 1,
+        "safetensors_extension_only": 1,
+        "text_like_name_only": 8,
+        "unclassified_file": 1
+      },
+      "cli_exit_code": 1,
+      "cli_wall_seconds": 0.89,
+      "config_visibility": "hub_summary_only",
+      "custom_code_metadata_markers": [],
+      "disposition": "REVIEW_REQUIRED",
+      "file_count": 16,
+      "flagged_paths": [
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "size_bytes": 164911
+        },
+        {
+          "classification": "unclassified_file",
+          "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "size_bytes": 531833856
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "flax_model.msgpack",
+          "size_bytes": 438064459
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "model.onnx",
+          "size_bytes": 532091246
+        },
+        {
+          "classification": "possible_pickle_or_unsafe_loader_format",
+          "path": "pytorch_model.bin",
+          "size_bytes": 440473133
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "rust_model.ot",
+          "size_bytes": 534240408
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "tf_model.h5",
+          "size_bytes": 536063208
+        }
+      ],
+      "inventory": [
+        {
+          "classification": "text_like_name_only",
+          "path": ".gitattributes",
+          "size_bytes": 491
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "LICENSE",
+          "size_bytes": 11356
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "README.md",
+          "size_bytes": 10517
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "config.json",
+          "size_bytes": 570
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/model.mlmodel",
+          "size_bytes": 164911
+        },
+        {
+          "classification": "unclassified_file",
+          "path": "coreml/fill-mask/float32_model.mlpackage/Data/com.apple.CoreML/weights/weight.bin",
+          "size_bytes": 531833856
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "coreml/fill-mask/float32_model.mlpackage/Manifest.json",
+          "size_bytes": 617
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "flax_model.msgpack",
+          "size_bytes": 438064459
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "model.onnx",
+          "size_bytes": 532091246
+        },
+        {
+          "classification": "safetensors_extension_only",
+          "path": "model.safetensors",
+          "size_bytes": 440449768
+        },
+        {
+          "classification": "possible_pickle_or_unsafe_loader_format",
+          "path": "pytorch_model.bin",
+          "size_bytes": 440473133
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "rust_model.ot",
+          "size_bytes": 534240408
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "tf_model.h5",
+          "size_bytes": 536063208
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "tokenizer.json",
+          "size_bytes": 466062
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "tokenizer_config.json",
+          "size_bytes": 48
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "vocab.txt",
+          "size_bytes": 231508
+        }
+      ],
+      "inventory_check": "tree_and_siblings_agree",
+      "model": "google-bert/bert-base-uncased",
+      "observed_at_utc": "2026-12-20T02:46:30.194255+00:00",
+      "revision": "86b5e0934494bd15c9632b12f734a8a67f723594",
+      "schema_version": 1,
+      "source": "hugging_face_public_api",
+      "source_urls": [
+        "https://huggingface.co/api/models/google-bert/bert-base-uncased/revision/86b5e0934494bd15c9632b12f734a8a67f723594",
+        "https://huggingface.co/api/models/google-bert/bert-base-uncased/tree/86b5e0934494bd15c9632b12f734a8a67f723594?recursive=true&expand=false"
+      ],
+      "unknowns": [
+        "Artifact bytes, file magic, signatures, and behavior not verified.",
+        "Hub summary may omit custom-code metadata; raw model files not read.",
+        "Filename classification is not a safety verdict; manual review is mandatory."
+      ]
+    },
+    {
+      "automatic_approval": false,
+      "class_counts": {
+        "other_model_format_not_inspected": 1,
+        "possible_pickle_or_unsafe_loader_format": 1,
+        "safetensors_extension_only": 1,
+        "text_like_name_only": 11
+      },
+      "cli_exit_code": 1,
+      "cli_wall_seconds": 0.951,
+      "config_visibility": "hub_summary_only",
+      "custom_code_metadata_markers": [],
+      "disposition": "REVIEW_REQUIRED",
+      "file_count": 14,
+      "flagged_paths": [
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "onnx/model.onnx",
+          "size_bytes": 133093490
+        },
+        {
+          "classification": "possible_pickle_or_unsafe_loader_format",
+          "path": "pytorch_model.bin",
+          "size_bytes": 133508397
+        }
+      ],
+      "inventory": [
+        {
+          "classification": "text_like_name_only",
+          "path": ".gitattributes",
+          "size_bytes": 1519
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "1_Pooling/config.json",
+          "size_bytes": 190
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "README.md",
+          "size_bytes": 94783
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "config.json",
+          "size_bytes": 743
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "config_sentence_transformers.json",
+          "size_bytes": 124
+        },
+        {
+          "classification": "safetensors_extension_only",
+          "path": "model.safetensors",
+          "size_bytes": 133466304
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "modules.json",
+          "size_bytes": 349
+        },
+        {
+          "classification": "other_model_format_not_inspected",
+          "path": "onnx/model.onnx",
+          "size_bytes": 133093490
+        },
+        {
+          "classification": "possible_pickle_or_unsafe_loader_format",
+          "path": "pytorch_model.bin",
+          "size_bytes": 133508397
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "sentence_bert_config.json",
+          "size_bytes": 52
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "special_tokens_map.json",
+          "size_bytes": 125
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "tokenizer.json",
+          "size_bytes": 711396
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "tokenizer_config.json",
+          "size_bytes": 366
+        },
+        {
+          "classification": "text_like_name_only",
+          "path": "vocab.txt",
+          "size_bytes": 231508
+        }
+      ],
+      "inventory_check": "tree_and_siblings_agree",
+      "model": "BAAI/bge-small-en-v1.5",
+      "observed_at_utc": "2026-12-20T02:46:31.145392+00:00",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "schema_version": 1,
+      "source": "hugging_face_public_api",
+      "source_urls": [
+        "https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/revision/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+        "https://huggingface.co/api/models/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a?recursive=true&expand=false"
+      ],
+      "unknowns": [
+        "Artifact bytes, file magic, signatures, and behavior not verified.",
+        "Hub summary may omit custom-code metadata; raw model files not read.",
+        "Filename classification is not a safety verdict; manual review is mandatory."
+      ]
+    }
+  ],
+  "sample_strategy": "convenience sample, not representative",
+  "schema_version": 1
+}

@@ -1,0 +1,82 @@
+{
+  "info": {
+    "id": "example/inert-model",
+    "sha": "1234567890abcdef1234567890abcdef12345678",
+    "private": false,
+    "gated": false,
+    "disabled": false,
+    "config": {
+      "auto_map": {
+        "AutoModel": "modeling_demo.DemoModel"
+      }
+    },
+    "siblings": [
+      {
+        "rfilename": "README.md"
+      },
+      {
+        "rfilename": "config.json"
+      },
+      {
+        "rfilename": "model.safetensors"
+      },
+      {
+        "rfilename": "pytorch_model-00001-of-00002.bin"
+      },
+      {
+        "rfilename": "src/modeling_demo.py"
+      },
+      {
+        "rfilename": "extra/bundle.zip"
+      },
+      {
+        "rfilename": "custom/weights.zzz"
+      },
+      {
+        "rfilename": "export/model.onnx"
+      }
+    ]
+  },
+  "tree": [
+    {
+      "type": "file",
+      "path": "README.md",
+      "size": 80
+    },
+    {
+      "type": "file",
+      "path": "config.json",
+      "size": 100
+    },
+    {
+      "type": "file",
+      "path": "model.safetensors",
+      "size": 1024
+    },
+    {
+      "type": "file",
+      "path": "pytorch_model-00001-of-00002.bin",
+      "size": 1024
+    },
+    {
+      "type": "file",
+      "path": "src/modeling_demo.py",
+      "size": 48
+    },
+    {
+      "type": "file",
+      "path": "extra/bundle.zip",
+      "size": 24
+    },
+    {
+      "type": "file",
+      "path": "custom/weights.zzz",
+      "size": 12
+    },
+    {
+      "type": "file",
+      "path": "export/model.onnx",
+      "size": 20
+    }
+  ]
+}
