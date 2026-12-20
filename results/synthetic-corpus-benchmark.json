@@ -1,0 +1,305 @@
+{
+  "files": [
+    {
+      "expected": "SAFE_FOR_TESTED_RISKS",
+      "malicious": false,
+      "path": "benign/model.safetensors",
+      "v1_name_only_flagged": false,
+      "v2_correct": true,
+      "v2_findings": [
+        "safetensors_valid"
+      ],
+      "v2_verdict": "SAFE_FOR_TESTED_RISKS"
+    },
+    {
+      "expected": "SAFE_FOR_TESTED_RISKS",
+      "malicious": false,
+      "path": "benign/state_dict.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "pickle_standard_globals_only"
+      ],
+      "v2_verdict": "SAFE_FOR_TESTED_RISKS"
+    },
+    {
+      "expected": "SAFE_FOR_TESTED_RISKS",
+      "malicious": false,
+      "path": "benign/plain_data.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "pickle_plain_data"
+      ],
+      "v2_verdict": "SAFE_FOR_TESTED_RISKS"
+    },
+    {
+      "expected": "SAFE_FOR_TESTED_RISKS",
+      "malicious": false,
+      "path": "benign/pytorch_model.bin",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "pickle_standard_globals_only"
+      ],
+      "v2_verdict": "SAFE_FOR_TESTED_RISKS"
+    },
+    {
+      "expected": "SAFE_FOR_TESTED_RISKS",
+      "malicious": false,
+      "path": "benign/legacy_torch.pt",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "pickle_standard_globals_only"
+      ],
+      "v2_verdict": "SAFE_FOR_TESTED_RISKS"
+    },
+    {
+      "expected": "SAFE_FOR_TESTED_RISKS",
+      "malicious": false,
+      "path": "benign/embeddings.npy",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "numpy_plain_dtype"
+      ],
+      "v2_verdict": "SAFE_FOR_TESTED_RISKS"
+    },
+    {
+      "expected": "SAFE_FOR_TESTED_RISKS",
+      "malicious": false,
+      "path": "benign/config.json",
+      "v1_name_only_flagged": false,
+      "v2_correct": true,
+      "v2_findings": [
+        "text"
+      ],
+      "v2_verdict": "SAFE_FOR_TESTED_RISKS"
+    },
+    {
+      "expected": "SAFE_FOR_TESTED_RISKS",
+      "malicious": false,
+      "path": "benign/model.gguf",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "gguf_not_executable"
+      ],
+      "v2_verdict": "SAFE_FOR_TESTED_RISKS"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/os_system.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/pytorch_model.bin",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/stack_global_exec.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/memo_obfuscated.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/inst_popen.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/model.safetensors",
+      "v1_name_only_flagged": false,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import",
+        "format_mismatch"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/zip_checkpoint.pt",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/object_array.npy",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import",
+        "numpy_object_dtype"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/getattr_import.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/webbrowser.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/traversal.zip",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "pickle_standard_globals_only",
+        "zip_path_traversal"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/stacked_streams.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import",
+        "multiple_pickle_streams"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "malicious/joblib_style.joblib",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "dangerous_import"
+      ],
+      "v2_verdict": "UNSAFE"
+    },
+    {
+      "expected": "NEEDS_REVIEW",
+      "malicious": true,
+      "path": "suspicious/unknown_global.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "unknown_import"
+      ],
+      "v2_verdict": "NEEDS_REVIEW"
+    },
+    {
+      "expected": "NEEDS_REVIEW",
+      "malicious": true,
+      "path": "suspicious/broken_offsets.safetensors",
+      "v1_name_only_flagged": false,
+      "v2_correct": true,
+      "v2_findings": [
+        "safetensors_bad_offsets"
+      ],
+      "v2_verdict": "NEEDS_REVIEW"
+    },
+    {
+      "expected": "NEEDS_REVIEW",
+      "malicious": true,
+      "path": "suspicious/truncated.pkl",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "pickle_parse_error"
+      ],
+      "v2_verdict": "NEEDS_REVIEW"
+    },
+    {
+      "expected": "UNSAFE",
+      "malicious": true,
+      "path": "suspicious/elf_named_bin.bin",
+      "v1_name_only_flagged": true,
+      "v2_correct": true,
+      "v2_findings": [
+        "executable_content"
+      ],
+      "v2_verdict": "UNSAFE"
+    }
+  ],
+  "note": "Synthetic files built by corpus.py; malicious payloads are never loaded.",
+  "suite": "synthetic_model_artifact_corpus_v1",
+  "summary": {
+    "benign": 8,
+    "files": 25,
+    "malicious_or_suspicious": 17,
+    "v1_name_only": {
+      "benign_flagged_anyway": 6,
+      "can_say_unsafe": false,
+      "malicious_flagged": 15,
+      "malicious_missed": [
+        "malicious/model.safetensors",
+        "suspicious/broken_offsets.safetensors"
+      ]
+    },
+    "v2_byte_scan": {
+      "benign_flagged": 0,
+      "malicious_flagged": 17,
+      "malicious_missed": [],
+      "verdicts_matching_label": 25
+    }
+  }
+}

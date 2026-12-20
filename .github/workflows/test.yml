@@ -14,3 +14,5 @@ jobs:
           persist-credentials: false
       - name: Run offline tests and verify generated Markdown
         run: python3 -m unittest discover -s tests -v
+      - name: Byte-level artifact scan on the synthetic corpus
+        run: python3 benchmark_artifacts.py --check results/synthetic-corpus-benchmark.json

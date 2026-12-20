@@ -4,9 +4,34 @@
 
 ## Recruiter walkthrough
 
+### 1. Byte-level scan: is it safe to load?
+
+`artifact_scan.py` opens model files as bytes and looks for code that would run when the model loads. It decodes pickle opcodes with `pickletools.genops` (no object is ever built), follows `GLOBAL`, `INST` and memo-obfuscated `STACK_GLOBAL` imports, scans `data.pkl` inside PyTorch zip checkpoints, NumPy object arrays and back-to-back pickle streams, sniffs file magic so a pickle renamed `model.safetensors` is caught, validates safetensors headers and offsets, and checks zip path traversal and compression ratio. Each scan ends in a per-model safety report: **UNSAFE**, **NEEDS_REVIEW** or **SAFE_FOR_TESTED_RISKS**, with the reasons and the list of what was not checked.
+
+| On 25 labelled synthetic files | v1 name-only triage | v2 byte scan |
+| --- | ---: | ---: |
+| Malicious or suspicious files flagged (17) | 15 | **17** |
+| Malicious files missed | 2 (a pickle named `.safetensors`, a corrupt safetensors) | **0** |
+| Benign files flagged anyway (8) | 6 | **0** |
+| Can say "unsafe" | No | Yes |
+
+Source: [results/synthetic-corpus-benchmark.json](results/synthetic-corpus-benchmark.json), byte-checked in CI. The corpus is built by [corpus.py](corpus.py) in a temporary folder on every run; the weaponized pickles are raw opcode bytes with a harmless `echo` payload, never committed as binaries and never loaded. A test patches `pickle.load`, `pickle.loads` and `os.system` to fail if they are ever called.
+
+```powershell
+python artifact_scan.py path\to\model_dir --format markdown
+python benchmark_artifacts.py --check results/synthetic-corpus-benchmark.json
+python hf_artifact_scan.py --output-dir results/hf-artifact-scan
+```
+
+`hf_artifact_scan.py` downloads every file of three pinned public Hugging Face repos at an exact commit (64 MB per file cap, redirects only to Hugging Face hosts), checks each file against the hash the Hub publishes (LFS sha256 or git blob sha1), scans it and deletes it. One target is `mcpotato/42-eicar-street`, Hugging Face's own test repo of dangerous pickles, which gives an outside check of the synthetic results. It needs network access to huggingface.co and runs in the Kaggle verification notebook.
+
+**Limit.** The corpus was written alongside the scanner, so it shows the checks work, not how they fare against unknown attacks. The allowlist covers standard PyTorch/NumPy rebuild functions; anything else is sent to review. Backdoored weights, Keras Lambda layers and ONNX custom ops are out of scope.
+
+### 2. Metadata intake triage
+
 **Triage model artifacts without running their code.** Compare the pinned model directory with the provider’s inventory, identify risky or unknown artifact types, and send the decision to manual review.
 
-- **Evidence:** 18 automated tests and three live Hugging Face revision inventories, covering 56 listed files. [Open the recorded results](results/public-hf-benchmark.json).
+- **Evidence:** 28 automated tests (whole repo) and three live Hugging Face revision inventories, covering 56 listed files. [Open the recorded results](results/public-hf-benchmark.json).
 - **Reproduce:** `python benchmark.py --output results/local-retest.json`
 - **Control tested:** A file extension or inventory is not a content-safety verdict. No model bytes, source files, or weights were downloaded.
 
