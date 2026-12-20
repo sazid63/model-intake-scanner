@@ -14,6 +14,8 @@
 Pinned repository + revision → two metadata sources → inventory agreement → report and disposition
 \`\`\`
 
+[View the cross-project proof matrix and run evidence](https://github.com/sazid63/chatbot-policy-lab/blob/main/PORTFOLIO.md).
+
 **Related projects:** [chatbot-policy-lab](https://github.com/sazid63/chatbot-policy-lab) · [restricted-task-agent](https://github.com/sazid63/restricted-task-agent).
 
 A read-only preflight gate for public Hugging Face **model repositories**, pinned to an exact commit. The scanner inventories filenames and labels possible unsafe loader formats, bundled code, archives, model formats it doesn't inspect, and unfamiliar files. It also looks for custom-code hints in the Hub's metadata summary. It cannot approve a repository.
