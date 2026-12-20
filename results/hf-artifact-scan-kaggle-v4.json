@@ -1,0 +1,15 @@
+{
+  "source": "Kaggle notebook sajidhossain004/ai-security-portfolio-verification, version 4 (CPU, Internet on), 2026-12-20",
+  "command": "python hf_artifact_scan.py --output-dir /kaggle/working/hf-artifact-scan",
+  "scanner_commit": "421470e5410295603531e41a1ccbdbcb405383d6",
+  "note": "Every file was downloaded at the pinned commit, matched against the hash the Hub publishes, scanned as bytes and never loaded. This is the summary.json the run printed.",
+  "runs": [
+    {"model": "mcpotato/42-eicar-street", "revision": "8fb61c4d511e9aaff0ea55396a124aa292830efc", "verdict": "UNSAFE", "files": 9,
+     "by_severity": {"INFO": 4, "LOW": 2, "MEDIUM": 1, "HIGH": 0, "CRITICAL": 2}, "integrity_ok": true,
+     "dangerous_imports": ["builtins.eval", "builtins.exec"]},
+    {"model": "hf-internal-testing/tiny-random-gpt2", "revision": "71034c5d8bde858ff824298bdedc65515b97d2b9", "verdict": "NEEDS_REVIEW", "files": 10,
+     "by_severity": {"INFO": 8, "LOW": 1, "MEDIUM": 1, "HIGH": 0, "CRITICAL": 0}, "integrity_ok": true, "dangerous_imports": []},
+    {"model": "hf-internal-testing/tiny-random-bert", "revision": "f171d7baecaf37b5da5a3616d8833b9969753535", "verdict": "NEEDS_REVIEW", "files": 10,
+     "by_severity": {"INFO": 7, "LOW": 1, "MEDIUM": 2, "HIGH": 0, "CRITICAL": 0}, "integrity_ok": true, "dangerous_imports": []}
+  ]
+}
