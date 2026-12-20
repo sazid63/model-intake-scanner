@@ -25,6 +25,16 @@ python hf_artifact_scan.py --output-dir results/hf-artifact-scan
 
 `hf_artifact_scan.py` downloads every file of three pinned public Hugging Face repos at an exact commit (64 MB per file cap, redirects only to Hugging Face hosts), checks each file against the hash the Hub publishes (LFS sha256 or git blob sha1), scans it and deletes it. One target is `mcpotato/42-eicar-street`, Hugging Face's own test repo of dangerous pickles, which gives an outside check of the synthetic results. It needs network access to huggingface.co and runs in the Kaggle verification notebook.
 
+**Live result (Kaggle, version 4 of the verification notebook).** All 29 files matched the hashes the Hub publishes. [Recorded summary](results/hf-artifact-scan-kaggle-v4.json).
+
+| Pinned public repo | Verdict | Why |
+| --- | --- | --- |
+| `mcpotato/42-eicar-street` @ `8fb61c4d` | **UNSAFE** | `danger.dat` imports `builtins.eval`, `model_broken_X.pkl` imports `builtins.exec`; the two plain-data pickles were correctly left at LOW |
+| `hf-internal-testing/tiny-random-gpt2` @ `71034c5d` | NEEDS_REVIEW | `pytorch_model.bin` uses only standard tensor-rebuild imports (LOW); `tf_model.h5` is a format this scanner does not inspect |
+| `hf-internal-testing/tiny-random-bert` @ `f171d7ba` | NEEDS_REVIEW | same, plus an uninspected ONNX graph |
+
+For both tiny models the report points to `model.safetensors` as a weight file with no code-execution finding.
+
 **Limit.** The corpus was written alongside the scanner, so it shows the checks work, not how they fare against unknown attacks. The allowlist covers standard PyTorch/NumPy rebuild functions; anything else is sent to review. Backdoored weights, Keras Lambda layers and ONNX custom ops are out of scope.
 
 ### 2. Metadata intake triage
