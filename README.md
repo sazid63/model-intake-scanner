@@ -1,6 +1,6 @@
 # Model Intake Scanner
 
-[![GitHub Actions](https://github.com/sazid63/model-intake-scanner/actions/workflows/ci.yml/badge.svg)](https://github.com/sazid63/model-intake-scanner/actions/workflows/ci.yml)
+[![GitHub Actions](https://github.com/sazid63/model-intake-scanner/actions/workflows/test.yml/badge.svg)](https://github.com/sazid63/model-intake-scanner/actions/workflows/test.yml)
 
 ## Recruiter walkthrough
 
