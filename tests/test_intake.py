@@ -9,6 +9,7 @@ import unittest
 from unittest.mock import patch
 
 import intake
+from intake import MAX_BYTES
 
 ROOT = Path(__file__).resolve().parent.parent
 FIXTURE = ROOT / "fixtures" / "mixed.json"
@@ -80,6 +81,30 @@ class IntakeTests(unittest.TestCase):
                 with self.assertRaises(intake.IntakeError):
                     intake.inspect(MODEL, REV, self.info, bad)
 
+    def test_empty_dot_and_control_path_components_are_rejected(self):
+        for path in ("", ".", "a/./b", "a/../b", "bad\nname", "bad" + chr(127), None):
+            with self.subTest(path=path):
+                self.assertFalse(intake.valid_path(path))
+        self.assertTrue(intake.valid_path("a"))
+        self.assertTrue(intake.valid_path("nested/folder/file.txt"))
+
+    def test_zero_byte_file_and_directory_rows_are_supported(self):
+        self.info["config"] = {"model_type": "inert"}
+        self.info["siblings"] = [{"rfilename": "empty.txt"}]
+        self.tree = [
+            {"type": "directory", "path": "empty-folder"},
+            {"type": "file", "path": "empty.txt", "size": 0},
+        ]
+        result = self.inspect()
+        self.assertEqual(result["file_count"], 1)
+        self.assertEqual(result["inventory"][0]["size_bytes"], 0)
+        self.assertEqual(result["disposition"], "NO_LISTED_FLAGS_MANUAL_REVIEW")
+
+    def test_filename_signals_can_be_benign_and_remain_name_only(self):
+        self.assertEqual(intake.file_class("examples/notes.py"), "code_or_executable_name")
+        self.assertEqual(intake.file_class("examples/notes.txt"), "text_like_name_only")
+        self.assertEqual(intake.file_class("weights.safetensors"), "safetensors_extension_only")
+
     def test_model_identifier_and_pinning_validation(self):
         for m, r in [(MODEL, "main"), (MODEL, "a" * 39), (MODEL, "A" * 40),
                      ("https://other.invalid/a/b", REV), ("example/m%2fodel", REV)]:
@@ -93,6 +118,14 @@ class IntakeTests(unittest.TestCase):
     def test_parser_rejects_duplicate_keys_and_nonstandard_constants(self):
         for value in [b'{"x":1,"x":2}', b'{"x":NaN}']:
             with self.subTest(value=value):
+                with self.assertRaises(intake.IntakeError):
+                    intake.parse_json(value)
+
+    def test_parser_accepts_exact_byte_limit_and_rejects_invalid_bytes_or_overflow(self):
+        at_limit = b"{}" + b" " * (MAX_BYTES - 2)
+        self.assertEqual(intake.parse_json(at_limit), {})
+        for value in (b"\xff", b"{}" + b" " * (MAX_BYTES - 1)):
+            with self.subTest(size=len(value)):
                 with self.assertRaises(intake.IntakeError):
                     intake.parse_json(value)
 
@@ -121,6 +154,32 @@ class IntakeTests(unittest.TestCase):
             with self.assertRaisesRegex(intake.IntakeError, "pagination"):
                 intake.read_json(url)
         response.read.assert_not_called()
+
+    def test_http_response_location_status_type_and_encoding_are_checked_offline(self):
+        from email.message import Message
+        from unittest.mock import MagicMock
+
+        url = intake.model_urls(MODEL, REV)[0]
+        cases = (
+            ("location", "https://elsewhere.invalid/", 200, "application/json", "", "unexpected"),
+            ("status", url, 204, "application/json", "", "unexpected"),
+            ("content_type", url, 200, "text/plain", "", "application/json"),
+            ("encoding", url, 200, "application/json", "gzip", "encoding"),
+        )
+        for name, location, status, content_type, encoding, message in cases:
+            with self.subTest(name=name):
+                response = MagicMock()
+                response.__enter__.return_value = response
+                response.status = status
+                response.geturl.return_value = location
+                response.headers = Message()
+                response.headers["Content-Type"] = content_type
+                response.headers["Content-Encoding"] = encoding
+                with patch("intake.urllib.request.build_opener") as build:
+                    build.return_value.open.return_value = response
+                    with self.assertRaisesRegex(intake.IntakeError, message):
+                        intake.read_json(url)
+                response.read.assert_not_called()
 
     def test_cli_fixture_exit_and_json(self):
         p = subprocess.run([sys.executable, str(ROOT / "intake.py"), MODEL, REV,
